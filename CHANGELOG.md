@@ -13,3 +13,7 @@ Formato: `## [x.y.z] — DD/MM/AAAA`, mais nova em cima. A primeira versão (v0.
 - Decisões de 17/12/2026: PIN + digital, tudo em casa primeiro, exceção à regra de portas para o MDM, segurar atualizações, interface da Samsung mantida; Headwind como gerenciador com o risco do Android 16 aceito, Cloudflare Tunnel para o MDM, emulador Android 16 no PC Windows.
 - Testes no emulador Android 16 com RustDesk 1.5.5 (aceite de captura, appops, bloqueio, reinício, atualização).
 - Próximas etapas em ordem (`planos/proximas-etapas.md`).
+
+### Mudou
+- Nome de exemplo do responsável trocado para "Bruno" (atalho "Ajuda do Bruno").
+- Este repositório passa a ser a única documentação mantida.

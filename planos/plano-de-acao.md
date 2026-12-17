@@ -100,7 +100,7 @@ O modelo recomendado é o **Galaxy A27 5G**: é o mais novo, tem mais desempenho
 O celular chega até ela já cadastrado, configurado e testado de longe; ela só precisa aprender um gesto: aceitar o pedido de ajuda.
 
 - [ ] Configurar o aparelho com você presente, seja na sua casa antes de enviar ou em uma visita.
-- [ ] Deixar na tela inicial um atalho grande para o RustDesk com um nome que ela reconheça, como “Ajuda do Lucas”.
+- [ ] Deixar na tela inicial um atalho grande para o RustDesk com um nome que ela reconheça, como “Ajuda do Bruno”.
 - [ ] Ensinar a ela um único passo: abrir o atalho e tocar em aceitar quando você pedir por telefone.
 - [ ] Fazer um teste completo de longe (instalar um app e abrir uma sessão de tela) antes de dar a entrega por concluída.
 - [ ] Combinar o plano B: se a sessão remota falhar, ela liga e você orienta por voz.

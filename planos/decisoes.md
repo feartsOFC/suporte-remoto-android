@@ -9,6 +9,7 @@ Registro das decisões do projeto, mais recentes em cima. Base: a
 |---|---|---|---|
 | 4 | Quem gerencia o aparelho | **Headwind MDM Community**, com o risco do bug da tela de bloqueio em Samsung com Android 16 aceito. | Mitigações: cadastrar o A27 já no Android 16 (os relatos afetam aparelhos cadastrados antes de atualizar), segurar atualizações principais (decisão 8), acompanhar as issues #53/#69 do agente, usar só o APK oficial. Pior caso: reset de fábrica presencial. |
 | 5 | Exceção à regra de portas | **Cloudflare Tunnel** só para o console/API HTTPS do Headwind. Nenhuma porta aberta no roteador. | Resolve o cadastro por QR (o celular resetado baixa o agente por HTTPS público, sem Tailscale) e dá ao MDM um caminho que não depende do Tailscale. A porta 31000 (MQTT) não passa pelo túnel: o agente usa long-polling, com comandos chegando com atraso. RustDesk continua pelo Tailscale. |
+| — | Fonte da documentação | **Só este repositório é mantido.** Os documentos de origem (plano e conectividade) ficam congelados em 17/12/2026, com um aviso apontando para cá. | Mudanças de plano, testes e decisões entram aqui, com commit. |
 | 7 | Emulador Android 16 | No PC Windows do responsável (Android Studio). | Testes do aceite de captura, do comando ADB `PROJECT_MEDIA` e do cadastro do Headwind em Android 16 AOSP; sem One UI, Knox ou Modo fácil. |
 
 ## 17/12/2026 — respostas às perguntas da pesquisa
