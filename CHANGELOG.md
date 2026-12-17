@@ -10,4 +10,4 @@ Formato: `## [x.y.z] — DD/MM/AAAA`, mais nova em cima. A primeira versão (v0.
 - Verificação de CGNAT feita em 17/12/2026: sem CGNAT, IP dinâmico mas estável.
 - Diagrama da arquitetura; pastas `testes/` e `servidores/` reservadas.
 - Pesquisa de 17/12/2026 sobre confiabilidade no Android 16 (acesso sem aceite, Knox, Headwind, RustDesk, Tailscale).
-- Decisões de 17/12/2026: PIN + digital, tudo em casa primeiro, exceção à regra de portas para o MDM, segurar atualizações, interface da Samsung mantida.
+- Decisões de 17/12/2026: PIN + digital, tudo em casa primeiro, exceção à regra de portas para o MDM, segurar atualizações, interface da Samsung mantida; Headwind como gerenciador com o risco do Android 16 aceito, Cloudflare Tunnel para o MDM, emulador Android 16 no PC Windows.

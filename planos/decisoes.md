@@ -3,6 +3,14 @@
 Registro das decisões do projeto, mais recentes em cima. Base: a
 [pesquisa de 17/12/2026](../docs/pesquisas/2026-12-17-suporte-remoto-confiavel.md).
 
+## 17/12/2026 — pendentes resolvidos
+
+| # | Tema | Decisão | Consequência no plano |
+|---|---|---|---|
+| 4 | Quem gerencia o aparelho | **Headwind MDM Community**, com o risco do bug da tela de bloqueio em Samsung com Android 16 aceito. | Mitigações: cadastrar o A27 já no Android 16 (os relatos afetam aparelhos cadastrados antes de atualizar), segurar atualizações principais (decisão 8), acompanhar as issues #53/#69 do agente, usar só o APK oficial. Pior caso: reset de fábrica presencial. |
+| 5 | Exceção à regra de portas | **Cloudflare Tunnel** só para o console/API HTTPS do Headwind. Nenhuma porta aberta no roteador. | Resolve o cadastro por QR (o celular resetado baixa o agente por HTTPS público, sem Tailscale) e dá ao MDM um caminho que não depende do Tailscale. A porta 31000 (MQTT) não passa pelo túnel: o agente usa long-polling, com comandos chegando com atraso. RustDesk continua pelo Tailscale. |
+| 7 | Emulador Android 16 | No PC Windows do responsável (Android Studio). | Testes do aceite de captura, do comando ADB `PROJECT_MEDIA` e do cadastro do Headwind em Android 16 AOSP; sem One UI, Knox ou Modo fácil. |
+
 ## 17/12/2026 — respostas às perguntas da pesquisa
 
 | # | Tema | Decisão | Consequência no plano |
@@ -10,7 +18,7 @@ Registro das decisões do projeto, mais recentes em cima. Base: a
 | 1 | Bloqueio de tela | PIN + desbloqueio por digital. | Depois de um reinício ninguém passa do PIN de longe: ela precisa desbloquear (digital não vale no 1º desbloqueio após reiniciar). Acesso sem ninguém no aparelho fica limitado ao celular já desbloqueado. |
 | 2 | Configuração inicial | O celular passa pelas mãos do responsável antes da entrega. | Reset de fábrica, cadastro do MDM por QR, contas e permissões feitos em mãos. |
 | 3 | Onde hospedar | Tudo no homelab. Serviços pagos só se ela tiver dificuldade com o caminho gratuito. | Caminho A da pesquisa: Headwind MDM Community + RustDesk, com um toque dela por sessão de tela. Knox Remote Support e Headwind Cloud ficam como plano de reserva. |
-| 4 | Quem gerencia o aparelho (Device Owner) | **Em aberto.** A decisão 3 aponta para o Headwind, mas o risco do bug da tela de bloqueio em Samsung com Android 16 ainda precisa ser aceito explicitamente. | Ver "Pendentes". |
+| 4 | Quem gerencia o aparelho (Device Owner) | Em aberto nesta data; resolvida acima. | — |
 | 5 | Regra "nunca abrir portas" | Pode ter uma exceção para o canal do MDM. | O MDM ganha um caminho que não depende do Tailscale no celular. Forma (túnel, VPS ou porta) a decidir. |
 | 6 | Licença Knox com CPF | Verificar. | Resultado em "Verificações". |
 | 7 | Testes sem o A27 | Usar emulador Android 16. | Onde rodar o emulador a decidir. O emulador não tem One UI, Knox, Modo fácil nem Bloqueio automático. |
@@ -30,6 +38,4 @@ Registro das decisões do projeto, mais recentes em cima. Base: a
 
 ## Pendentes
 
-- Aceitar ou não o risco do bug do Headwind em Samsung com Android 16 (decisão 4).
-- Forma da exceção para o canal do MDM (decisão 5).
-- Onde rodar o emulador Android 16 (decisão 7).
+- Domínio para o Cloudflare Tunnel (o túnel com nome fixo exige um domínio na Cloudflare).
