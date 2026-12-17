@@ -9,3 +9,5 @@ Formato: `## [x.y.z] — DD/MM/AAAA`, mais nova em cima. A primeira versão (v0.
 - Conectividade: opções de acesso, portas, acesso sem aprovação, testes em Android 16.
 - Verificação de CGNAT feita em 17/12/2026: sem CGNAT, IP dinâmico mas estável.
 - Diagrama da arquitetura; pastas `testes/` e `servidores/` reservadas.
+- Pesquisa de 17/12/2026 sobre confiabilidade no Android 16 (acesso sem aceite, Knox, Headwind, RustDesk, Tailscale).
+- Decisões de 17/12/2026: PIN + digital, tudo em casa primeiro, exceção à regra de portas para o MDM, segurar atualizações, interface da Samsung mantida.

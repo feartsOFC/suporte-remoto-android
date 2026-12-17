@@ -2,6 +2,10 @@
 
 Atualizado em 17/12/2026. Complemento: [conectividade.md](conectividade.md).
 
+> **Revisão em andamento.** A [pesquisa de 17/12/2026](../docs/pesquisas/2026-12-17-suporte-remoto-confiavel.md) e as
+> [decisões](decisoes.md) mudam pontos deste plano (aceite obrigatório no Android 14+, bug do Headwind no Android 16,
+> interface da Samsung mantida). As fases abaixo ainda não foram reescritas.
+
 ## Objetivo e premissas
 
 O objetivo é dar suporte ao celular da avó à distância: instalar e atualizar apps, evitar que ela desconfigure o aparelho e ver a tela quando ela pedir ajuda. Tudo é validado primeiro no Galaxy A51, que funciona como laboratório.
