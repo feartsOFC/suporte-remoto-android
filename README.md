@@ -16,6 +16,7 @@ a tela quando ela aceitar o pedido. Tudo gratuito e self-hosted.
 | [`planos/plano-de-acao.md`](planos/plano-de-acao.md) | Plano por fases (0 a 4): preparação do homelab, prova de conceito no A51, escolha do Samsung, entrega e operação; riscos e decisões |
 | [`planos/conectividade.md`](planos/conectividade.md) | Como o celular, fora de casa, alcança o homelab: Tailscale × portas abertas × Cloudflare Tunnel; portas do RustDesk e do Headwind; acesso sem aprovação; testes em Android 16; verificação de CGNAT |
 | [`planos/decisoes.md`](planos/decisoes.md) | Decisões tomadas, verificações e o que segue pendente |
+| [`planos/proximas-etapas.md`](planos/proximas-etapas.md) | Próximas etapas em ordem: conexão remota no emulador, servidores em casa, PoC no A51, v0.1.0, A27 |
 | [`docs/pesquisas/`](docs/pesquisas/) | Pesquisas com fontes (17/12/2026: como deixar o suporte confiável no Android 16) |
 | [`testes/`](testes/) | Critérios e resultados dos testes de cada fase (a preencher na Fase 1) |
 | [`servidores/`](servidores/) | Exemplos de instalação do Headwind MDM e do servidor RustDesk (a preencher na Fase 0) |
