@@ -1,0 +1,37 @@
+# suporte-remoto-android
+
+Planos para dar suporte à distância ao celular Android de uma pessoa idosa da família (a avó) a partir de um homelab:
+**Headwind MDM Community** para instalar apps e travar configurações, e **RustDesk** com servidor próprio para ver
+a tela quando ela aceitar o pedido. Tudo gratuito e self-hosted.
+
+![Arquitetura: você → homelab (Headwind MDM, servidor RustDesk) → celular dela](docs/img/arquitetura.jpeg)
+
+**Situação:** planejamento. Nada instalado ainda; o fluxo vai ser ensaiado num Galaxy A51 antes do aparelho dela
+(Galaxy A27 5G).
+
+## Estrutura
+
+| Pasta / arquivo | O que tem |
+|---|---|
+| [`planos/plano-de-acao.md`](planos/plano-de-acao.md) | Plano por fases (0 a 4): preparação do homelab, prova de conceito no A51, escolha do Samsung, entrega e operação; riscos e decisões |
+| [`planos/conectividade.md`](planos/conectividade.md) | Como o celular, fora de casa, alcança o homelab: Tailscale × portas abertas × Cloudflare Tunnel; portas do RustDesk e do Headwind; acesso sem aprovação; testes em Android 16; verificação de CGNAT |
+| [`testes/`](testes/) | Critérios e resultados dos testes de cada fase (a preencher na Fase 1) |
+| [`servidores/`](servidores/) | Exemplos de instalação do Headwind MDM e do servidor RustDesk (a preencher na Fase 0) |
+| `docs/img/` | Imagens usadas nos documentos |
+
+## Decisões em aberto
+
+- Como o celular chega ao homelab: Tailscale no aparelho, Cloudflare Tunnel (só o MDM) ou portas abertas + DDNS (RustDesk).
+- Interface: launcher gerenciado do Headwind ou Modo fácil da Samsung.
+- Se o suporte assistido (ela aceita cada sessão) não bastar: ferramentas pagas com Knox.
+
+## Versões
+
+O repositório começa a ser versionado (SemVer, [CHANGELOG](CHANGELOG.md), tags e releases) quando a estrutura estiver
+completa: a primeira versão será a **v0.1.0**. Depois dela:
+
+- **0.x** = planejamento e prova de conceito; **1.0.0** = celular entregue e funcionando, com os resultados dos testes aqui.
+- **MINOR**: plano, fase, teste, decisão ou exemplo de servidor novo; resultado de teste registrado.
+- **PATCH**: correção, texto, link.
+
+Nomes de pessoas e endereços da rede de casa ficam fora do repositório.

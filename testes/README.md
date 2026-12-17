@@ -1,0 +1,16 @@
+# Testes
+
+A preencher na Fase 1 (prova de conceito no Galaxy A51). Os critérios estão no
+[plano de ação](../planos/plano-de-acao.md#fase-1--prova-de-conceito-no-a51).
+
+Para cada teste: data, aparelho e versão do Android, o que foi feito, resultado (passou / falhou / parcial) e o que
+mudou no plano por causa dele.
+
+| Critério | Data | Aparelho | Resultado | Observação |
+|---|---|---|---|---|
+| Cadastro por QR funciona | | | Não testado | |
+| App instalado à distância | | | Não testado | |
+| Configurações protegidas | | | Não testado | |
+| Tela remota fora de casa | | | Não testado | |
+| Sobrevive a reinício | | | Não testado | |
+| Interface simples | | | Não testado | |

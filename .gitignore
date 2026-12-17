@@ -1,0 +1,7 @@
+# nunca versionar segredos nem o mapa de nomes
+.env
+*.env
+*.key
+*.pem
+*.bak
+.nomes-locais
