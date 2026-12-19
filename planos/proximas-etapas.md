@@ -5,10 +5,10 @@ Ordem combinada depois dos testes no emulador ([resultado](../testes/2026-12-17-
 ## 1. Conexão remota de verdade no emulador
 - [x] Conectar no emulador Android 16 (19/12: de um segundo emulador, que fez o papel do celular do técnico).
 - [x] Senha permanente: entrar **sem ninguém aceitar** no celular (19/12, [teste H](../testes/2026-12-19-conexao-servidor-e-mdm.md)).
-- [ ] Religar a captura de longe depois de atualizar o RustDesk (o ponto fraco do teste de 17/12). 19/12: abrir o app não
-      religa; só reiniciar. Falta ver se o MDM consegue sem reiniciar.
+- [x] Religar a captura de longe depois de atualizar o RustDesk (o ponto fraco do teste de 17/12). 19/12: abrir o app não
+      religa; o Headwind religa sem reiniciar com um `runCommand` ([teste O](../testes/2026-12-19-conexao-servidor-e-mdm.md)).
 - [ ] Emulador horas ligado alternando a rede, para ver se o serviço cai. 19/12: 70 min ok, o PC foi desligado no meio;
-      repetir as 4 h.
+      repetir as 4 h (segunda rodada em andamento).
 
 ## 2. Servidores em casa
 - [x] RustDesk próprio (hbbs + hbbr, `ENCRYPTED_ONLY=1`) no ar (19/12); os emuladores já usam ele ([teste M](../testes/2026-12-19-conexao-servidor-e-mdm.md)).

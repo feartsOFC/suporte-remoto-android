@@ -15,6 +15,7 @@ Formato: `## [x.y.z] — DD/MM/AAAA`, mais nova em cima. A primeira versão (v0.
 - Próximas etapas em ordem (`planos/proximas-etapas.md`).
 - Servidores em casa (19/12/2026): exemplos de `docker-compose` do RustDesk Server (só criptografado) e do Headwind MDM, com `env.example` sem segredos.
 - Testes de 19/12/2026 no emulador: técnico entra sem toque dela (senha permanente), inclusive pelo servidor próprio; atualizar o RustDesk derruba a captura até reiniciar; Headwind como Device Owner no Android 16; teste de horas parcial (70 min); QR não testado.
+- Teste O (19/12/2026): o Headwind religa a captura do RustDesk depois de uma atualização, sem reiniciar e sem toque, com uma mensagem `runCommand`.
 
 ### Mudou
 - Nome de exemplo do responsável trocado para "Bruno" (atalho "Ajuda do Bruno").

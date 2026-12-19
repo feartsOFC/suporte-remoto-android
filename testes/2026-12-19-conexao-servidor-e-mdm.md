@@ -23,10 +23,14 @@ num container em casa ([servidores](../servidores/README.md)).
 | L · horas | Medição a cada 5 min; Wi-Fi e "só dados" alternando a cada 30 min; conexão do técnico a cada hora | **70 min válidos**: serviço de pé em todas as medições, inclusive 30 min só com dados móveis, e conexão de +60 min ok (captura ligada havia 58 min). O PC que roda os emuladores foi desligado por um comando de desligar remoto no meio do teste; o resto das medições não conta. **Repetir as 4 h** |
 | M · servidor próprio | Os dois RustDesk apontados para o servidor de casa (ID server + chave pública; relay e API vazios) | O celular dela se registrou no servidor próprio com o **mesmo ID**, a captura **não caiu** na troca, e o técnico entrou sem nenhum toque do lado dela. Na mesma rede a ligação vai direta: o relay não foi exercitado (o sufixo `/r` não é aceito no app Android) |
 | N · MDM | Aparelho novo, sem conta: agente do Headwind baixado do próprio servidor, `adb shell dpm set-device-owner com.hmdm.launcher/.AdminReceiver`, servidor e ID do aparelho digitados no agente | **Device Owner** confirmado pelo Android; aparelho verde no painel (Android 16, modo MDM), apps da configuração instalados sozinhos. Permissões em amarelo (falta conceder extras ao agente) |
+| O · religar pelo MDM | No aparelho do teste N, RustDesk preparado igual ao dela (appops `PROJECT_MEDIA` e `SYSTEM_ALERT_WINDOW`, acessibilidade, fora da otimização de bateria, "Start on boot"). Atualizar o app (a captura cai). No painel do Headwind, mensagem push `runCommand` com `am broadcast --user 0 -a com.carriez.flutter_hbb.DEBUG_BOOT_COMPLETED -n com.carriez.flutter_hbb/.BootReceiver` | **A captura voltou sem reiniciar e sem ninguém tocar**, cerca de 1 min depois do envio, com o agente do Headwind na frente. Sem `--user 0` o Android recusa (o agente não pode falar "com o usuário atual"). Pelo ADB o mesmo sinal religa na hora |
 
 ## O que isso muda no plano
-- Atualizar o RustDesk derruba a captura e só um reinício traz de volta (ela digita o PIN). Reforça a decisão de
-  **segurar atualizações** e, quando atualizar, fazer pelo MDM seguido de reinício.
+- Atualizar o RustDesk derruba a captura. O **Headwind religa de longe, sem reiniciar** (teste O): atualizar pelo MDM e,
+  logo depois, mandar o `runCommand` do teste O. Reiniciar continua como plano B (ela digita o PIN). Segurar
+  atualizações continua valendo.
+- O sinal `DEBUG_BOOT_COMPLETED` é um recurso de teste do RustDesk: pode sumir numa versão nova. Antes de atualizar,
+  conferir que ele continua no `BootReceiver` (`dumpsys package com.carriez.flutter_hbb`).
 - Trocar o servidor do RustDesk não exige mexer na captura: dá para preparar o aparelho com o servidor público e trocar
   depois, de longe.
 - O Headwind aceita o Android 16 como Device Owner sem problema.
@@ -35,11 +39,15 @@ num container em casa ([servidores](../servidores/README.md)).
 - **Cadastro por QR não testado**: a imagem do emulador não tem o assistente de configuração do Google (é ele que lê o
   QR) e a câmera virtual mostra uma sala falsa, sem o QR no campo de visão. O QR fica para o A51.
 - Conexão só dentro de casa: pela internet (Tailscale) e pelo relay ainda falta.
-- Teste de horas incompleto (70 min).
+- Teste de horas incompleto (70 min). Segunda rodada de 4 h iniciada às 18:12.
+- Entrega de comandos do Headwind: o canal rápido (MQTT, porta 31000) recusou o agente ("Not authorized") com a
+  autenticação do MQTT ligada no servidor. Hipótese ainda não verificada: o agente pronto traz a senha compartilhada
+  padrão, e o servidor usa outra. O teste O usou a consulta HTTP do agente (`pushOptions` = `polling`), que entrega em
+  até ~1 min.
 - Não é Samsung (One UI, Knox, Modo fácil, economia de bateria).
 
 ## Próximos
-- Repetir o teste de 4 h com o PC sem desligar.
+- Teste de 4 h: segunda rodada em andamento.
+- Resolver o MQTT do Headwind antes do A51.
 - Conectar de fora de casa pelo servidor próprio (relay).
-- Ver se o Headwind consegue religar o RustDesk depois de atualizar sem reiniciar o aparelho.
 - A51: cadastro por QR (apaga o aparelho; confirmar antes).
