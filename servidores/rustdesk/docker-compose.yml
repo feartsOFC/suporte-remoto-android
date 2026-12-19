@@ -1,0 +1,24 @@
+# RustDesk Server (hbbs = ID/rendezvous, hbbr = relay)
+# Só LAN + Tailscale; nenhuma porta no roteador. Chave em ./data (id_ed25519*, nunca no git).
+services:
+  hbbs:
+    image: rustdesk/rustdesk-server:1.1.16
+    container_name: hbbs
+    command: hbbs
+    environment:
+      - ENCRYPTED_ONLY=1
+    volumes:
+      - ./data:/root
+    network_mode: host
+    depends_on:
+      - hbbr
+    restart: unless-stopped
+
+  hbbr:
+    image: rustdesk/rustdesk-server:1.1.16
+    container_name: hbbr
+    command: hbbr
+    volumes:
+      - ./data:/root
+    network_mode: host
+    restart: unless-stopped

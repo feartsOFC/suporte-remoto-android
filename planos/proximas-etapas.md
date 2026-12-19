@@ -1,16 +1,20 @@
-# Próximas etapas — 17/12/2026
+# Próximas etapas — 17/12/2026 (atualizado em 19/12/2026)
 
 Ordem combinada depois dos testes no emulador ([resultado](../testes/2026-12-17-emulador-android16-rustdesk.md)).
 
 ## 1. Conexão remota de verdade no emulador
-- [ ] Instalar o cliente RustDesk no PC Windows e conectar no emulador Android 16.
-- [ ] Senha permanente: entrar **sem ninguém aceitar** no celular.
-- [ ] Religar a captura de longe depois de atualizar o RustDesk (o ponto fraco do teste de 17/12).
-- [ ] Emulador horas ligado alternando a rede, para ver se o serviço cai.
+- [x] Conectar no emulador Android 16 (19/12: de um segundo emulador, que fez o papel do celular do técnico).
+- [x] Senha permanente: entrar **sem ninguém aceitar** no celular (19/12, [teste H](../testes/2026-12-19-conexao-servidor-e-mdm.md)).
+- [ ] Religar a captura de longe depois de atualizar o RustDesk (o ponto fraco do teste de 17/12). 19/12: abrir o app não
+      religa; só reiniciar. Falta ver se o MDM consegue sem reiniciar.
+- [ ] Emulador horas ligado alternando a rede, para ver se o serviço cai. 19/12: 70 min ok, o PC foi desligado no meio;
+      repetir as 4 h.
 
 ## 2. Servidores em casa
-- [ ] RustDesk próprio (hbbs + hbbr, `ENCRYPTED_ONLY=1`), acessado pelo Tailscale; hoje o teste usa os servidores públicos.
-- [ ] Headwind MDM Community em container próprio.
+- [x] RustDesk próprio (hbbs + hbbr, `ENCRYPTED_ONLY=1`) no ar (19/12); os emuladores já usam ele ([teste M](../testes/2026-12-19-conexao-servidor-e-mdm.md)).
+      Falta: acesso de fora pelo Tailscale e o relay.
+- [x] Headwind MDM Community em container próprio (19/12); emulador limpo cadastrado como Device Owner
+      ([teste N](../testes/2026-12-19-conexao-servidor-e-mdm.md)). Cadastro por QR fica para o A51.
 - [ ] Domínio para o Cloudflare Tunnel do console do Headwind (não precisa ser comprado na Cloudflare: Registro.br
       `.com.br` ~R$ 40/ano com CPF e DNS apontado para a Cloudflare). **Decisão de compra pendente.**
 
