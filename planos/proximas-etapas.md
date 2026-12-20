@@ -1,4 +1,4 @@
-# Próximas etapas — 17/12/2026 (atualizado em 19/12/2026)
+# Próximas etapas — 17/12/2026 (atualizado em 20/12/2026)
 
 Ordem combinada depois dos testes no emulador ([resultado](../testes/2026-12-17-emulador-android16-rustdesk.md)).
 
@@ -7,14 +7,15 @@ Ordem combinada depois dos testes no emulador ([resultado](../testes/2026-12-17-
 - [x] Senha permanente: entrar **sem ninguém aceitar** no celular (19/12, [teste H](../testes/2026-12-19-conexao-servidor-e-mdm.md)).
 - [x] Religar a captura de longe depois de atualizar o RustDesk (o ponto fraco do teste de 17/12). 19/12: abrir o app não
       religa; o Headwind religa sem reiniciar com um `runCommand` ([teste O](../testes/2026-12-19-conexao-servidor-e-mdm.md)).
-- [ ] Emulador horas ligado alternando a rede, para ver se o serviço cai. 19/12: 70 min ok, o PC foi desligado no meio;
-      repetir as 4 h (segunda rodada em andamento).
+- [x] Emulador horas ligado alternando a rede, para ver se o serviço cai. 19/12: 4 h completas na 2ª rodada, serviço de pé
+      nas 49 medições e o técnico entrou nas 4 conexões ([teste L](../testes/2026-12-19-conexao-servidor-e-mdm.md)).
 
 ## 2. Servidores em casa
 - [x] RustDesk próprio (hbbs + hbbr, `ENCRYPTED_ONLY=1`) no ar (19/12); os emuladores já usam ele ([teste M](../testes/2026-12-19-conexao-servidor-e-mdm.md)).
       Falta: acesso de fora pelo Tailscale e o relay.
 - [x] Headwind MDM Community em container próprio (19/12); emulador limpo cadastrado como Device Owner
       ([teste N](../testes/2026-12-19-conexao-servidor-e-mdm.md)). Cadastro por QR fica para o A51.
+      Falta: medir a entrega de comandos pelo MQTT (o agente já conecta com a autenticação do MQTT desligada).
 - [ ] Domínio para o Cloudflare Tunnel do console do Headwind (não precisa ser comprado na Cloudflare: Registro.br
       `.com.br` ~R$ 40/ano com CPF e DNS apontado para a Cloudflare). **Decisão de compra pendente.**
 
