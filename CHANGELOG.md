@@ -17,6 +17,7 @@ Formato: `## [x.y.z] — DD/MM/AAAA`, mais nova em cima. A primeira versão (v0.
 - Testes de 19/12/2026 no emulador: técnico entra sem toque dela (senha permanente), inclusive pelo servidor próprio; atualizar o RustDesk derruba a captura até reiniciar; Headwind como Device Owner no Android 16; teste de horas parcial (70 min); QR não testado.
 - Teste O (19/12/2026): o Headwind religa a captura do RustDesk depois de uma atualização, sem reiniciar e sem toque, com uma mensagem `runCommand`.
 - Teste de horas completo (19/12/2026): 4 h com a rede alternando, serviço de pé em todas as 49 medições e o técnico entrou nas 4 conexões.
+- Testes P e Q (20/12/2026): comando do Headwind pelo MQTT religa a captura em ~5 s; conexão e controle pelo relay do servidor próprio.
 
 ### Mudou
 - Nome de exemplo do responsável trocado para "Bruno" (atalho "Ajuda do Bruno").

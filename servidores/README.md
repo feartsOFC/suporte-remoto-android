@@ -29,6 +29,11 @@ console do MDM (decisão de 17/12) fica para quando houver domínio.
 - `BASE_DOMAIN` é o endereço que vai no QR de cadastro. Agora é o IP da rede de casa; com o túnel, passa a ser o domínio
   (mudar e subir uma vez com `FORCE_RECONFIGURE=true`, depois voltar para vazio).
 - Portas: 8080/tcp (painel e API dos celulares), 31000/tcp (push MQTT para os celulares).
+- MQTT: o agente pronto (baixado do próprio servidor) é recusado pelo MQTT com a autenticação ligada ("Not authorized").
+  Desligar em `volumes/hmdm-config/ROOT.xml`: `<Parameter name="mqtt.auth" value="0"/>` e reiniciar o container. Com isso
+  os comandos chegam em segundos ([teste P](../testes/2026-12-19-conexao-servidor-e-mdm.md)); sem isso, só pela consulta
+  HTTP (`pushOptions` = `polling`, até ~1 min). A porta 31000 só deve ser alcançável de casa ou pela VPN. **Subir com
+  `FORCE_RECONFIGURE=true` refaz o `ROOT.xml` e volta `mqtt.auth` para 1.**
 
 ## Monitoramento e backup
 

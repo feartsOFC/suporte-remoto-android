@@ -12,10 +12,10 @@ Ordem combinada depois dos testes no emulador ([resultado](../testes/2026-12-17-
 
 ## 2. Servidores em casa
 - [x] RustDesk próprio (hbbs + hbbr, `ENCRYPTED_ONLY=1`) no ar (19/12); os emuladores já usam ele ([teste M](../testes/2026-12-19-conexao-servidor-e-mdm.md)).
-      Falta: acesso de fora pelo Tailscale e o relay.
+      Relay testado em 20/12 ([teste Q](../testes/2026-12-19-conexao-servidor-e-mdm.md)). Falta: acesso de fora pelo Tailscale.
 - [x] Headwind MDM Community em container próprio (19/12); emulador limpo cadastrado como Device Owner
       ([teste N](../testes/2026-12-19-conexao-servidor-e-mdm.md)). Cadastro por QR fica para o A51.
-      Falta: medir a entrega de comandos pelo MQTT (o agente já conecta com a autenticação do MQTT desligada).
+      Comandos pelo MQTT em ~5 s com a autenticação do MQTT desligada ([teste P](../testes/2026-12-19-conexao-servidor-e-mdm.md)).
 - [ ] Domínio para o Cloudflare Tunnel do console do Headwind (não precisa ser comprado na Cloudflare: Registro.br
       `.com.br` ~R$ 40/ano com CPF e DNS apontado para a Cloudflare). **Decisão de compra pendente.**
 

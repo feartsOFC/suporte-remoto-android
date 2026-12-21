@@ -24,6 +24,8 @@ num container em casa ([servidores](../servidores/README.md)).
 | M · servidor próprio | Os dois RustDesk apontados para o servidor de casa (ID server + chave pública; relay e API vazios) | O celular dela se registrou no servidor próprio com o **mesmo ID**, a captura **não caiu** na troca, e o técnico entrou sem nenhum toque do lado dela. Na mesma rede a ligação vai direta: o relay não foi exercitado (o sufixo `/r` não é aceito no app Android) |
 | N · MDM | Aparelho novo, sem conta: agente do Headwind baixado do próprio servidor, `adb shell dpm set-device-owner com.hmdm.launcher/.AdminReceiver`, servidor e ID do aparelho digitados no agente | **Device Owner** confirmado pelo Android; aparelho verde no painel (Android 16, modo MDM), apps da configuração instalados sozinhos. Permissões em amarelo (falta conceder extras ao agente) |
 | O · religar pelo MDM | No aparelho do teste N, RustDesk preparado igual ao dela (appops `PROJECT_MEDIA` e `SYSTEM_ALERT_WINDOW`, acessibilidade, fora da otimização de bateria, "Start on boot"). Atualizar o app (a captura cai). No painel do Headwind, mensagem push `runCommand` com `am broadcast --user 0 -a com.carriez.flutter_hbb.DEBUG_BOOT_COMPLETED -n com.carriez.flutter_hbb/.BootReceiver` | **A captura voltou sem reiniciar e sem ninguém tocar**, cerca de 1 min depois do envio, com o agente do Headwind na frente. Sem `--user 0` o Android recusa (o agente não pode falar "com o usuário atual"). Pelo ADB o mesmo sinal religa na hora |
+| P · MQTT (20/12) | Servidor do Headwind com a autenticação do MQTT desligada (`mqtt.auth` = 0) e a configuração em `mqttAlarm`. Aparelho do teste O religado: o agente conectou ao MQTT no boot. Atualizar o RustDesk (captura cai) e mandar o mesmo `runCommand` do teste O | **A captura voltou em ~5 s** (pela consulta HTTP, no teste O, levou ~1 min). O servidor não registrou entrega pela consulta HTTP: o comando veio pelo MQTT |
+| Q · relay (20/12) | No celular do técnico, "Always connect via relay" no menu do contato dela; conectar pelo servidor próprio | O servidor de relay registrou a ligação pareada; o técnico **viu e controlou** o celular dela (Home remoto fechou as Configurações) pelo relay. Feito dentro de casa: de fora, o celular precisa da VPN (Tailscale), porque nenhuma porta é aberta no roteador |
 
 ## O que isso muda no plano
 - Atualizar o RustDesk derruba a captura. O **Headwind religa de longe, sem reiniciar** (teste O): atualizar pelo MDM e,
@@ -38,16 +40,14 @@ num container em casa ([servidores](../servidores/README.md)).
 ## Limites
 - **Cadastro por QR não testado**: a imagem do emulador não tem o assistente de configuração do Google (é ele que lê o
   QR) e a câmera virtual mostra uma sala falsa, sem o QR no campo de visão. O QR fica para o A51.
-- Conexão só dentro de casa: pela internet (Tailscale) e pelo relay ainda falta.
+- Conexão só dentro de casa: o relay funciona (teste Q), mas de fora de casa (Tailscale) ainda falta.
 - Teste de horas feito em emulador, num PC ligado na tomada: não mostra a economia de bateria da Samsung.
-- Entrega de comandos do Headwind: o canal rápido (MQTT, porta 31000) recusou o agente ("Not authorized") com a
-  autenticação do MQTT ligada no servidor. O teste O usou a consulta HTTP do agente (`pushOptions` = `polling`), que
-  entrega em até ~1 min. Com `mqtt.auth` = 0 no servidor, o agente **conectou** ao MQTT, mas a entrega de um comando por
-  ele ainda não foi medida (a rede do emulador caiu logo depois; o comando chegou pela consulta HTTP). A porta 31000 só
-  é alcançável de dentro de casa ou pela VPN.
+- Entrega de comandos do Headwind pelo MQTT (teste P): exige `mqtt.auth` = 0 no servidor, porque o agente pronto não
+  autentica no MQTT do nosso servidor. A porta 31000 fica só dentro de casa ou pela VPN.
+- Depois de ligar, um aparelho com PIN só religa o RustDesk quando alguém desbloqueia (o Android só avisa o boot aos
+  apps depois do primeiro desbloqueio). Visto de novo em 20/12.
 - Não é Samsung (One UI, Knox, Modo fácil, economia de bateria).
 
 ## Próximos
-- Medir a entrega de um comando pelo MQTT (sem autenticação) antes do A51.
-- Conectar de fora de casa pelo servidor próprio (relay).
+- Conectar de fora de casa pelo Tailscale (no A51).
 - A51: cadastro por QR (apaga o aparelho; confirmar antes).
